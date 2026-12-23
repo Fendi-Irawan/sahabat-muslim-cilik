@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ViewState } from './types';
 import { useAppStore } from './store/useAppStore';
 import { HubView } from './components/HubView';
+import { IslamicBackground } from './components/IslamicBackground';
 import { ProfileSwitcherModal } from './components/ProfileSwitcherModal';
 import { CertificateView } from './components/CertificateView';
 import { ParentView } from './components/ParentView';
@@ -35,7 +36,9 @@ export function App() {
   const goHome = () => setView({ type: 'hub' });
 
   return (
-    <div className="app-shell">
+    <>
+      <IslamicBackground />
+      <div className="app-shell">
       {view.type === 'hub' && (
         <HubView
           profile={activeProfile}
@@ -142,7 +145,8 @@ export function App() {
           onClose={() => setShowProfileModal(false)}
         />
       )}
-    </div>
+      </div>
+    </>
   );
 }
 

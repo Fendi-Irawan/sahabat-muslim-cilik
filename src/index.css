@@ -1,0 +1,161 @@
+:root {
+  --teal: #087F78;
+  --tealtua: #045A54;
+  --mint: #E7F3F0;
+  --mint-soft: #F3FAF8;
+  --line: #D6ECE7;
+  --merah: #D7261E;
+  --merah-terang: #EF3B2D;
+  --merah-gelap: #A51A14;
+  --emas: #FFC93C;
+  --sun: #F2B33D;
+  --ink: #14302E;
+  --muted: #4A5F5C;
+  --abu: #48605D;
+  --ungu: #2D2359;
+  --ungu-emas: #FFD977;
+  --putih: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(180deg, #E7F3F0 0%, #F5FBF9 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.arabic-text {
+  font-family: 'Noto Naskh Arabic', serif;
+  direction: rtl;
+  line-height: 1.9;
+}
+
+.app-shell {
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--putih);
+  box-shadow: 0 0 40px rgba(4, 90, 84, 0.08);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    max-width: 600px;
+    margin: 16px auto;
+    min-height: calc(100vh - 32px);
+    border-radius: 28px;
+    overflow: hidden;
+    border: 2px solid var(--line);
+  }
+}
+
+/* Tactile 3D Buttons */
+.btn-3d {
+  border: none;
+  border-radius: 16px;
+  font-family: 'Lexend', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-3d:active {
+  transform: translateY(3px);
+}
+
+.btn-teal {
+  background: linear-gradient(180deg, #0A968E 0%, var(--teal) 100%);
+  color: white;
+  box-shadow: 0 4px 0 var(--tealtua);
+}
+.btn-teal:active {
+  box-shadow: 0 1px 0 var(--tealtua);
+}
+
+.btn-red {
+  background: linear-gradient(180deg, var(--merah-terang) 0%, var(--merah) 100%);
+  color: white;
+  box-shadow: 0 4px 0 var(--merah-gelap);
+}
+.btn-red:active {
+  box-shadow: 0 1px 0 var(--merah-gelap);
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #FFD866 0%, var(--emas) 100%);
+  color: var(--ink);
+  box-shadow: 0 4px 0 #D4951A;
+}
+.btn-gold:active {
+  box-shadow: 0 1px 0 #D4951A;
+}
+
+.btn-mint {
+  background: var(--mint);
+  color: var(--tealtua);
+  border: 2px solid var(--line);
+  box-shadow: 0 3px 0 var(--line);
+}
+.btn-mint:active {
+  box-shadow: 0 1px 0 var(--line);
+}
+
+/* Card & Animations */
+.card-soft {
+  background: var(--putih);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop {
+  animation: popIn 0.22s ease-out forwards;
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-float {
+  animation: floatGentle 3s ease-in-out infinite;
+}
+
+/* Print Certificate Rules */
+@media print {
+  body {
+    background: white !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .app-shell {
+    max-width: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  .certificate-paper {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Sahabat Muslim Cilik",
+  "short_name": "Muslim Cilik",
+  "description": "Aplikasi belajar Islam interaktif untuk anak usia 3–12 tahun",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#E7F3F0",
+  "theme_color": "#087F78",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
